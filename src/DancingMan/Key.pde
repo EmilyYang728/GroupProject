@@ -4,7 +4,7 @@
 float x, y, w, h;
 String txt;
 boolean hover;
-color c1, c2;
+color color1, color2;
 
 class Key {
 
@@ -12,7 +12,7 @@ class Key {
   float x, y, w, h;
   String txt;
   boolean hover;
-  color c1, c2;
+  color color1, color2;
 
   //Constructor
   Key(float x, float y, float w, float h, String txt) {
@@ -22,16 +22,16 @@ class Key {
     this.h = h;
     this.txt = txt;
     hover = false;
-    c1 = #dbd5e6;
-    c2 = #c8c4cf;
+    color1 = #dbd5e6;
+    color2 = #c8c4cf;
   }
 
   // Member variables
   void keyDisplay() {
     if (hover == true) {
-      fill(c2);
+      fill(color2);
     } else {
-      fill(c1);
+      fill(color1);
     }
     rectMode(CENTER);
     rect(x, y, w, h, 8);
