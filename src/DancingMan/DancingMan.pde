@@ -47,7 +47,7 @@ void draw() {
   drawDisplay();
   c1.display();
   for (int i = 0; i<keyButtons.length; i++) {
-    keyButtons[i].display();
+    keyButtons[i].keyDisplay();
     keyButtons[i].mouseOver(mouseX, mouseY);
     secretWord.display();
   }
