@@ -2,14 +2,14 @@ Background bg;
 Key[] keyButtons = new Key[26];
 Word secretWord;
 String displayVal;
-Character c1;
+Character1 c1;
 String guess = "";
 
 void setup() {
   size(900, 500);
   displayVal = " ";
   bg = new Background();
-  c1 = new Character();
+  c1 = new Character1();
   
   secretWord = new Word();
 
