@@ -49,8 +49,8 @@ void draw() {
   for (int i = 0; i<keyButtons.length; i++) {
     keyButtons[i].keyDisplay();
     keyButtons[i].mouseOver(mouseX, mouseY);
-    secretWord.display();
   }
+  secretWord.display();
   crossLetters();
 }
 
