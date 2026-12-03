@@ -79,13 +79,13 @@ void startScreen() {
   boolean overStart = mouseX > 300 && mouseX < 600 && mouseY > 300 && mouseY < 400;
 
     if (overStart == true) {
-    fill(230);
+    fill(#FFE836);
   } else {
-    fill(200);
+    fill(255);
   }
 
   rect(450, 350, 300, 100, 30, 30, 30, 30);
-  fill(255);
+  fill(#FF5D9B);
   textSize(70);
   text("Start", 450, 335);
 }
