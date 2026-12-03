@@ -1,12 +1,12 @@
 // Carli Christensen
-class Character {
+class Character1 {
   // Member Variables
   int x, y;
   float angle = 5;
   //p1 PImage;
 
   // Constructor
-  Character() {
+  Character1() {
     x = CENTER;
     y = CENTER;
   }
