@@ -4,13 +4,14 @@ Word secretWord;
 String displayVal;
 Character1 c1;
 String guess = "";
+int screen = 0;
 
 void setup() {
   size(900, 500);
   displayVal = " ";
   bg = new Background();
   c1 = new Character1();
-  
+
   secretWord = new Word();
 
   keyButtons[0] = new Key(70, 300, 50, 50, "A");
@@ -26,7 +27,7 @@ void setup() {
   keyButtons[10] = new Key(670, 300, 50, 50, "K");
   keyButtons[11] = new Key(730, 300, 50, 50, "L");
   keyButtons[12] = new Key(790, 300, 50, 50, "M");
-  
+
   keyButtons[13] = new Key(70, 360, 50, 50, "N");
   keyButtons[14] = new Key(130, 360, 50, 50, "O");
   keyButtons[15] = new Key(190, 360, 50, 50, "P");
@@ -43,15 +44,19 @@ void setup() {
 }
 
 void draw() {
-  bg.display();
-  drawDisplay();
-  c1.display();
-  for (int i = 0; i<keyButtons.length; i++) {
-    keyButtons[i].keyDisplay();
-    keyButtons[i].mouseOver(mouseX, mouseY);
+  if (screen == 0) {
+    startScreen();
+  } else if (screen == 1) {
+    bg.display();
+    drawDisplay();
+    c1.display();
+    for (int i = 0; i<keyButtons.length; i++) {
+      keyButtons[i].keyDisplay();
+      keyButtons[i].mouseOver(mouseX, mouseY);
+    }
+    secretWord.display();
+    crossLetters();
   }
-  secretWord.display();
-  crossLetters();
 }
 
 void drawDisplay() {
@@ -65,109 +70,137 @@ void keyPressed() {
   secretWord.keyPressed();
 }
 
+void startScreen() {
+  background(51, 36, 93);
+  fill(255);
+  textAlign(CENTER, CENTER);
+  textSize(100);
+  text("Dancing Man", 450, 100);
+  rectMode(CENTER);
+  boolean overStart = mouseX > 300 && mouseX < 600 && mouseY > 300 && mouseY < 400;
+
+    if (overStart == true) {
+    fill(230);
+  } else {
+    fill(200);
+  }
+
+  rect(450, 350, 300, 100, 30, 30, 30, 30);
+  fill(255);
+  textSize(70);
+  text("Start", 450, 335);
+}
+
+void mousePressed() {
+  if (screen == 0 && mouseX > 300 && mouseX < 600 && mouseY > 300 && mouseY < 400) {
+    screen = 1;
+  }
+}
+
+
 void crossLetters() {
   if (guess.contains(keyButtons[0].txt)) {
-    stroke(255,0,0);
+    stroke(255, 0, 0);
     line(60, 300, 80, 310);
   }
   if (guess.contains(keyButtons[1].txt)) {
-    stroke(255,0,0);
+    stroke(255, 0, 0);
     line(120, 300, 140, 310);
   }
   if (guess.contains(keyButtons[2].txt)) {
-    stroke(255,0,0);
+    stroke(255, 0, 0);
     line(180, 300, 200, 310);
   }
   if (guess.contains(keyButtons[3].txt)) {
-    stroke(255,0,0);
+    stroke(255, 0, 0);
     line(240, 300, 260, 310);
   }
   if (guess.contains(keyButtons[4].txt)) {
-    stroke(255,0,0);
+    stroke(255, 0, 0);
     line(300, 300, 320, 310);
   }
   if (guess.contains(keyButtons[5].txt)) {
-    stroke(255,0,0);
+    stroke(255, 0, 0);
     line(360, 300, 380, 310);
   }
   if (guess.contains(keyButtons[6].txt)) {
-    stroke(255,0,0);
+    stroke(255, 0, 0);
     line(420, 300, 440, 310);
   }
   if (guess.contains(keyButtons[7].txt)) {
-    stroke(255,0,0);
+    stroke(255, 0, 0);
     line(480, 300, 500, 310);
   }
   if (guess.contains(keyButtons[8].txt)) {
-    stroke(255,0,0);
+    stroke(255, 0, 0);
     line(540, 300, 560, 310);
   }
   if (guess.contains(keyButtons[9].txt)) {
-    stroke(255,0,0);
+    stroke(255, 0, 0);
     line(600, 300, 620, 310);
   }
   if (guess.contains(keyButtons[10].txt)) {
-    stroke(255,0,0);
+    stroke(255, 0, 0);
     line(660, 300, 680, 310);
   }
   if (guess.contains(keyButtons[11].txt)) {
-    stroke(255,0,0);
+    stroke(255, 0, 0);
     line(720, 300, 740, 310);
   }
   if (guess.contains(keyButtons[12].txt)) {
-    stroke(255,0,0);
+    stroke(255, 0, 0);
     line(780, 300, 800, 310);
   }
   if (guess.contains(keyButtons[13].txt)) {
-    stroke(255,0,0);
+    stroke(255, 0, 0);
     line(60, 360, 80, 370);
   }
   if (guess.contains(keyButtons[14].txt)) {
-    stroke(255,0,0);
+    stroke(255, 0, 0);
     line(120, 360, 140, 370);
   }
   if (guess.contains(keyButtons[15].txt)) {
-    stroke(255,0,0);
+    stroke(255, 0, 0);
     line(180, 360, 200, 370);
   }
   if (guess.contains(keyButtons[16].txt)) {
-    stroke(255,0,0);
+    stroke(255, 0, 0);
     line(240, 360, 260, 370);
   }
   if (guess.contains(keyButtons[17].txt)) {
-    stroke(255,0,0);
+    stroke(255, 0, 0);
     line(300, 360, 320, 370);
   }
   if (guess.contains(keyButtons[18].txt)) {
-    stroke(255,0,0);
+    stroke(255, 0, 0);
     line(360, 360, 380, 370);
   }
   if (guess.contains(keyButtons[19].txt)) {
-    stroke(255,0,0);
+    stroke(255, 0, 0);
     line(420, 360, 440, 370);
   }
   if (guess.contains(keyButtons[20].txt)) {
-    stroke(255,0,0);
+    stroke(255, 0, 0);
     line(480, 360, 500, 370);
   }
   if (guess.contains(keyButtons[21].txt)) {
-    stroke(255,0,0);
+    stroke(255, 0, 0);
     line(540, 360, 560, 370);
   }
   if (guess.contains(keyButtons[22].txt)) {
-    stroke(255,0,0);
+    stroke(255, 0, 0);
     line(600, 360, 620, 370);
   }
   if (guess.contains(keyButtons[23].txt)) {
-    stroke(255,0,0);
+    stroke(255, 0, 0);
     line(660, 360, 680, 370);
   }
   if (guess.contains(keyButtons[24].txt)) {
-    stroke(255,0,0);
+    stroke(255, 0, 0);
     line(720, 360, 740, 370);
   }
   if (guess.contains(keyButtons[25].txt)) {
-    stroke(255,0,0);
+    stroke(255, 0, 0);
     line(780, 360, 800, 370);
   }
 }
