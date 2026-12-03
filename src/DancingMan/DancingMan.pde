@@ -5,9 +5,11 @@ String displayVal;
 Character1 c1;
 String guess = "";
 int screen = 0; // 0 = start screen, 1 = game screen
+PImage img;
 
 void setup() {
   size(900, 500);
+  img = loadImage("startScreen.png");
   displayVal = " ";
   bg = new Background();
   c1 = new Character1();
@@ -71,11 +73,8 @@ void keyPressed() {
 }
 
 void startScreen() {
-  background(51, 36, 93);
-  fill(255);
+  image(img, 0, 0);
   textAlign(CENTER, CENTER);
-  textSize(100);
-  text("Dancing Man", 450, 100);
   rectMode(CENTER);
   boolean overStart = mouseX > 300 && mouseX < 600 && mouseY > 300 && mouseY < 400;
 
