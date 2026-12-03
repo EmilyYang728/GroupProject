@@ -4,7 +4,7 @@ Word secretWord;
 String displayVal;
 Character1 c1;
 String guess = "";
-int screen = 0;
+int screen = 0; // 0 = start screen, 1 = game screen
 
 void setup() {
   size(900, 500);
