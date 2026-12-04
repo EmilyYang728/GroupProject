@@ -2,17 +2,19 @@ Background bg;
 Key[] keyButtons = new Key[26];
 Word secretWord;
 String displayVal;
-Character c1;
+Character1 c1;
 String guess = "";
-int screen = 0; // 0 = start screen, 1 = game screen
-PImage img;
+int screen = 0; // 0 = start screen, 1 = game screen, 2 = lose screen
+PImage start;
+PImage lose;
 
 void setup() {
   size(900, 500);
-  img = loadImage("startScreen.png");
+  start = loadImage("startScreen.png");
+  lose = loadImage("loseScreen.png");
   displayVal = " ";
   bg = new Background();
-  c1 = new Character();
+  c1 = new Character1();
 
   secretWord = new Word();
 
@@ -58,6 +60,12 @@ void draw() {
     }
     secretWord.display();
     crossLetters();
+  } if (secretWord.wrongGuesses.length() == 6) {
+    screen = 2;
+  }
+  
+  else if (screen == 2) {
+    loseScreen();
   }
 }
 
@@ -73,7 +81,7 @@ void keyPressed() {
 }
 
 void startScreen() {
-  image(img, 0, 0);
+  image(start, 0, 0);
   textAlign(CENTER, CENTER);
   rectMode(CENTER);
   boolean overStart = mouseX > 300 && mouseX < 600 && mouseY > 300 && mouseY < 400;
@@ -88,6 +96,10 @@ void startScreen() {
   fill(#FF5D9B);
   textSize(70);
   text("Start", 450, 335);
+}
+
+void loseScreen() {
+  image(lose, 0, 0);
 }
 
 void mousePressed() {
