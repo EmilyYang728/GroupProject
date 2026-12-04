@@ -4,14 +4,16 @@ Word secretWord;
 String displayVal;
 Character1 c1;
 String guess = "";
-int screen = 0; // 0 = start screen, 1 = game screen, 2 = lose screen
+int screen = 0; // 0 = start screen, 1 = game screen, 2 = lose screen, 3= win screen
 PImage start;
 PImage lose;
+PImage win;
 
 void setup() {
   size(900, 500);
   start = loadImage("startScreen.png");
   lose = loadImage("loseScreen.png");
+  win = loadImage("WinningScreen.png");
   displayVal = " ";
   bg = new Background();
   c1 = new Character1();
@@ -101,6 +103,11 @@ void startScreen() {
 void loseScreen() {
   image(lose, 0, 0);
 }
+
+void winScreen() {
+  image(win, 0, 0);
+}
+
 
 void mousePressed() {
   if (screen == 0 && mouseX > 300 && mouseX < 600 && mouseY > 300 && mouseY < 400) {
