@@ -2,7 +2,7 @@ Background bg;
 Key[] keyButtons = new Key[26];
 Word secretWord;
 String displayVal;
-Character1 c1;
+Character c1;
 String guess = "";
 int screen = 0; // 0 = start screen, 1 = game screen
 PImage img;
@@ -12,7 +12,7 @@ void setup() {
   img = loadImage("startScreen.png");
   displayVal = " ";
   bg = new Background();
-  c1 = new Character1();
+  c1 = new Character();
 
   secretWord = new Word();
 
