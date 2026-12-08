@@ -11,6 +11,7 @@ class Word {
   String wrongGuesses;
   char guess;
   boolean showLetter;
+  boolean won;
 
   //constructor
   Word() {
@@ -25,25 +26,24 @@ class Word {
     //print(randomWord);
   }
   //methods
-  
+
   void showLetter(String guess) {
     guess = guess.toUpperCase();
     if (randomWord.contains(guess)) {
       showLetter = true;
       allGuesses += guess;
-    }
-    else {
+    } else {
       wrongGuesses += guess;
     }
   }
-  
+
   void keyPressed() {
     String pressed = str(key).toUpperCase();
-    if(!allGuesses.contains(pressed)) {
+    if (!allGuesses.contains(pressed)) {
       allGuesses += pressed;
-    }
-    if(!randomWord.contains(pressed)) {
-      wrongGuesses += pressed;
+      if (!randomWord.contains(pressed)) {
+        wrongGuesses += pressed;
+      }
     }
     showLetter = true;
   }
@@ -64,7 +64,18 @@ class Word {
       }
     }
     textSize(20);
-    text("Total guesses: " + allGuesses.length(),800,50);
+    text("Total guesses: " + allGuesses.length(), 800, 50);
     text("Wrong guesses: " + wrongGuesses.length(), 800, 80);
+  }
+
+
+  boolean won() {
+    for (int i = 0; i < randomWord.length(); i++) {
+      String letter = str(randomWord.charAt(i));
+      if (!allGuesses.contains(letter)) {
+        return false;
+      }
+    }
+    return true;
   }
 }
