@@ -12,7 +12,7 @@ PImage win;
 void setup() {
   size(900, 500);
   start = loadImage("startScreen.png");
-  lose = loadImage("loseScreen.png");
+  lose = loadImage("New Piskel.png");
   win = loadImage("WinningScreen.png");
   displayVal = " ";
   bg = new Background();
@@ -62,11 +62,10 @@ void draw() {
     }
     secretWord.display();
     crossLetters();
-  } if (secretWord.wrongGuesses.length() == 6) {
-    screen = 2;
   }
-  
-  else if (screen == 2) {
+  if (secretWord.wrongGuesses.length() == 6) {
+    screen = 2;
+  } else if (screen == 2) {
     loseScreen();
   }
 }
@@ -88,7 +87,7 @@ void startScreen() {
   rectMode(CENTER);
   boolean overStart = mouseX > 300 && mouseX < 600 && mouseY > 300 && mouseY < 400;
 
-    if (overStart == true) {
+  if (overStart == true) {
     fill(#FFE836);
   } else {
     fill(255);
