@@ -12,7 +12,7 @@ PImage win;
 void setup() {
   size(900, 500);
   start = loadImage("startScreen.png");
-  loseScreen = loadImage("New Piskel.png");
+  loseScreen = loadImage("loseScreen.png");
   win = loadImage("WinningScreen.png");
   displayVal = " ";
   bg = new Background();
@@ -62,162 +62,169 @@ void draw() {
     }
     secretWord.display();
     crossLetters();
-  }
-  if (secretWord.wrongGuesses.length() == 6) {
-    screen = 2;
+
+    if (secretWord.wrongGuesses.length() == 6) {
+      screen = 2;
+    } else if (secretWord.won()) {
+      screen = 3;
+    }
   } else if (screen == 2) {
     loseScreen();
+  } else if (screen == 3) {
+    winScreen();
   }
 }
 
-void drawDisplay() {
-  rectMode(CENTER);
-  fill(250);
-  textSize(30);
-}
-
-void keyPressed() {
-  guess += str(key).toUpperCase();
-  secretWord.keyPressed();
-}
-
-void startScreen() {
-  image(start, 0, 0);
-  textAlign(CENTER, CENTER);
-  rectMode(CENTER);
-  boolean overStart = mouseX > 300 && mouseX < 600 && mouseY > 300 && mouseY < 400;
-
-  if (overStart == true) {
-    fill(#FFE836);
-  } else {
-    fill(255);
+  void drawDisplay() {
+    rectMode(CENTER);
+    fill(250);
+    textSize(30);
   }
 
-  rect(450, 350, 300, 100, 30, 30, 30, 30);
-  fill(#FF5D9B);
-  textSize(70);
-  text("Start", 450, 335);
-}
-
-void loseScreen() {
-  image(loseScreen, 0, 0);
-}
-
-void winScreen() {
-  image(win, 0, 0);
-}
+  void keyPressed() {
+    guess += str(key).toUpperCase();
+    secretWord.keyPressed();
+  }
 
 
-void mousePressed() {
-  if (screen == 0 && mouseX > 300 && mouseX < 600 && mouseY > 300 && mouseY < 400) {
-    screen = 1;
+
+  void startScreen() {
+    image(start, 0, 0);
+    textAlign(CENTER, CENTER);
+    rectMode(CENTER);
+    boolean overStart = mouseX > 300 && mouseX < 600 && mouseY > 300 && mouseY < 400;
+
+    if (overStart == true) {
+      fill(#FFE836);
+    } else {
+      fill(255);
+    }
+
+    rect(450, 350, 300, 100, 30, 30, 30, 30);
+    fill(#FF5D9B);
+    textSize(70);
+    text("Start", 450, 335);
   }
-}
+
+  void loseScreen() {
+    image(loseScreen, 0, 0);
+  }
+
+  void winScreen() {
+    image(win, 0, 0);
+  }
 
 
-void crossLetters() {
-  if (guess.contains(keyButtons[0].txt)) {
-    stroke(255, 0, 0);
-    line(60, 300, 80, 310);
+  void mousePressed() {
+    if (screen == 0 && mouseX > 300 && mouseX < 600 && mouseY > 300 && mouseY < 400) {
+      screen = 1;
+    }
   }
-  if (guess.contains(keyButtons[1].txt)) {
-    stroke(255, 0, 0);
-    line(120, 300, 140, 310);
+
+
+  void crossLetters() {
+    if (guess.contains(keyButtons[0].txt)) {
+      stroke(255, 0, 0);
+      line(60, 300, 80, 310);
+    }
+    if (guess.contains(keyButtons[1].txt)) {
+      stroke(255, 0, 0);
+      line(120, 300, 140, 310);
+    }
+    if (guess.contains(keyButtons[2].txt)) {
+      stroke(255, 0, 0);
+      line(180, 300, 200, 310);
+    }
+    if (guess.contains(keyButtons[3].txt)) {
+      stroke(255, 0, 0);
+      line(240, 300, 260, 310);
+    }
+    if (guess.contains(keyButtons[4].txt)) {
+      stroke(255, 0, 0);
+      line(300, 300, 320, 310);
+    }
+    if (guess.contains(keyButtons[5].txt)) {
+      stroke(255, 0, 0);
+      line(360, 300, 380, 310);
+    }
+    if (guess.contains(keyButtons[6].txt)) {
+      stroke(255, 0, 0);
+      line(420, 300, 440, 310);
+    }
+    if (guess.contains(keyButtons[7].txt)) {
+      stroke(255, 0, 0);
+      line(480, 300, 500, 310);
+    }
+    if (guess.contains(keyButtons[8].txt)) {
+      stroke(255, 0, 0);
+      line(540, 300, 560, 310);
+    }
+    if (guess.contains(keyButtons[9].txt)) {
+      stroke(255, 0, 0);
+      line(600, 300, 620, 310);
+    }
+    if (guess.contains(keyButtons[10].txt)) {
+      stroke(255, 0, 0);
+      line(660, 300, 680, 310);
+    }
+    if (guess.contains(keyButtons[11].txt)) {
+      stroke(255, 0, 0);
+      line(720, 300, 740, 310);
+    }
+    if (guess.contains(keyButtons[12].txt)) {
+      stroke(255, 0, 0);
+      line(780, 300, 800, 310);
+    }
+    if (guess.contains(keyButtons[13].txt)) {
+      stroke(255, 0, 0);
+      line(60, 360, 80, 370);
+    }
+    if (guess.contains(keyButtons[14].txt)) {
+      stroke(255, 0, 0);
+      line(120, 360, 140, 370);
+    }
+    if (guess.contains(keyButtons[15].txt)) {
+      stroke(255, 0, 0);
+      line(180, 360, 200, 370);
+    }
+    if (guess.contains(keyButtons[16].txt)) {
+      stroke(255, 0, 0);
+      line(240, 360, 260, 370);
+    }
+    if (guess.contains(keyButtons[17].txt)) {
+      stroke(255, 0, 0);
+      line(300, 360, 320, 370);
+    }
+    if (guess.contains(keyButtons[18].txt)) {
+      stroke(255, 0, 0);
+      line(360, 360, 380, 370);
+    }
+    if (guess.contains(keyButtons[19].txt)) {
+      stroke(255, 0, 0);
+      line(420, 360, 440, 370);
+    }
+    if (guess.contains(keyButtons[20].txt)) {
+      stroke(255, 0, 0);
+      line(480, 360, 500, 370);
+    }
+    if (guess.contains(keyButtons[21].txt)) {
+      stroke(255, 0, 0);
+      line(540, 360, 560, 370);
+    }
+    if (guess.contains(keyButtons[22].txt)) {
+      stroke(255, 0, 0);
+      line(600, 360, 620, 370);
+    }
+    if (guess.contains(keyButtons[23].txt)) {
+      stroke(255, 0, 0);
+      line(660, 360, 680, 370);
+    }
+    if (guess.contains(keyButtons[24].txt)) {
+      stroke(255, 0, 0);
+      line(720, 360, 740, 370);
+    }
+    if (guess.contains(keyButtons[25].txt)) {
+      stroke(255, 0, 0);
+      line(780, 360, 800, 370);
+    }
   }
-  if (guess.contains(keyButtons[2].txt)) {
-    stroke(255, 0, 0);
-    line(180, 300, 200, 310);
-  }
-  if (guess.contains(keyButtons[3].txt)) {
-    stroke(255, 0, 0);
-    line(240, 300, 260, 310);
-  }
-  if (guess.contains(keyButtons[4].txt)) {
-    stroke(255, 0, 0);
-    line(300, 300, 320, 310);
-  }
-  if (guess.contains(keyButtons[5].txt)) {
-    stroke(255, 0, 0);
-    line(360, 300, 380, 310);
-  }
-  if (guess.contains(keyButtons[6].txt)) {
-    stroke(255, 0, 0);
-    line(420, 300, 440, 310);
-  }
-  if (guess.contains(keyButtons[7].txt)) {
-    stroke(255, 0, 0);
-    line(480, 300, 500, 310);
-  }
-  if (guess.contains(keyButtons[8].txt)) {
-    stroke(255, 0, 0);
-    line(540, 300, 560, 310);
-  }
-  if (guess.contains(keyButtons[9].txt)) {
-    stroke(255, 0, 0);
-    line(600, 300, 620, 310);
-  }
-  if (guess.contains(keyButtons[10].txt)) {
-    stroke(255, 0, 0);
-    line(660, 300, 680, 310);
-  }
-  if (guess.contains(keyButtons[11].txt)) {
-    stroke(255, 0, 0);
-    line(720, 300, 740, 310);
-  }
-  if (guess.contains(keyButtons[12].txt)) {
-    stroke(255, 0, 0);
-    line(780, 300, 800, 310);
-  }
-  if (guess.contains(keyButtons[13].txt)) {
-    stroke(255, 0, 0);
-    line(60, 360, 80, 370);
-  }
-  if (guess.contains(keyButtons[14].txt)) {
-    stroke(255, 0, 0);
-    line(120, 360, 140, 370);
-  }
-  if (guess.contains(keyButtons[15].txt)) {
-    stroke(255, 0, 0);
-    line(180, 360, 200, 370);
-  }
-  if (guess.contains(keyButtons[16].txt)) {
-    stroke(255, 0, 0);
-    line(240, 360, 260, 370);
-  }
-  if (guess.contains(keyButtons[17].txt)) {
-    stroke(255, 0, 0);
-    line(300, 360, 320, 370);
-  }
-  if (guess.contains(keyButtons[18].txt)) {
-    stroke(255, 0, 0);
-    line(360, 360, 380, 370);
-  }
-  if (guess.contains(keyButtons[19].txt)) {
-    stroke(255, 0, 0);
-    line(420, 360, 440, 370);
-  }
-  if (guess.contains(keyButtons[20].txt)) {
-    stroke(255, 0, 0);
-    line(480, 360, 500, 370);
-  }
-  if (guess.contains(keyButtons[21].txt)) {
-    stroke(255, 0, 0);
-    line(540, 360, 560, 370);
-  }
-  if (guess.contains(keyButtons[22].txt)) {
-    stroke(255, 0, 0);
-    line(600, 360, 620, 370);
-  }
-  if (guess.contains(keyButtons[23].txt)) {
-    stroke(255, 0, 0);
-    line(660, 360, 680, 370);
-  }
-  if (guess.contains(keyButtons[24].txt)) {
-    stroke(255, 0, 0);
-    line(720, 360, 740, 370);
-  }
-  if (guess.contains(keyButtons[25].txt)) {
-    stroke(255, 0, 0);
-    line(780, 360, 800, 370);
-  }
-}
