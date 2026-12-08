@@ -110,6 +110,8 @@ void loseScreen() {
   image(lose, 0, 0);
 }
 
+//Piper Colvin
+//Carli Christensen
 void winScreen() {
   image(win, 0, 0);
 }
