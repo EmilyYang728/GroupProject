@@ -6,13 +6,13 @@ Character1 c1;
 String guess = "";
 int screen = 0; // 0 = start screen, 1 = game screen, 2 = lose screen, 3= win screen
 PImage start;
-PImage lose;
+PImage loseScreen;
 PImage win;
 
 void setup() {
   size(900, 500);
   start = loadImage("startScreen.png");
-  lose = loadImage("New Piskel.png");
+  loseScreen = loadImage("New Piskel.png");
   win = loadImage("WinningScreen.png");
   displayVal = " ";
   bg = new Background();
