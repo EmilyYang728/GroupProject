@@ -100,7 +100,7 @@ void startScreen() {
 }
 
 void loseScreen() {
-  image(lose, 0, 0);
+  image(loseScreen, 0, 0);
 }
 
 void winScreen() {
