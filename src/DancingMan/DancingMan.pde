@@ -8,12 +8,13 @@ int screen = 0; // 0 = start screen, 1 = game screen, 2 = lose screen, 3= win sc
 PImage start;
 PImage lose;
 PImage win;
+boolean gameStatus;
 
 void setup() {
   size(900, 500);
-  start = loadImage("startScreen-2.png");
-  lose = loadImage("loseScreen-2.png");
-  win = loadImage("WinningScreen.png");
+  start = loadImage("startScreen.png");
+  lose = loadImage("loseScreen.png");
+  win = loadImage("winScreen.png");
   displayVal = " ";
   bg = new Background();
   c1 = new Character1();
@@ -73,6 +74,9 @@ void draw() {
   } else if (screen == 3) {
     winScreen();
   }
+  if (gameStatus == false) {
+    playAgain();
+  }
 }
 
 void drawDisplay() {
@@ -86,9 +90,27 @@ void keyPressed() {
   secretWord.keyPressed();
 }
 
+void playAgain() {
+  textAlign(CENTER, CENTER);
+  rectMode(CENTER);
+  boolean overStart = mouseX > 290 && mouseX < 590 && mouseY > 425 && mouseY < 475;
+  stroke(255);
+  
+  if (overStart == true) {
 
+    fill(#785EBF);
+  } else {
+    fill(51,36,93);
+  }
+
+  rect(440, 450, 300, 50, 15);
+  fill(255);
+  textSize(30);
+  text("Play Again?", 440, 450);
+}
 
 void startScreen() {
+  gameStatus = true;
   image(start, 0, 0);
   textAlign(CENTER, CENTER);
   rectMode(CENTER);
@@ -108,10 +130,12 @@ void startScreen() {
 
 void loseScreen() {
   image(lose, 0, 0);
+  gameStatus = false;
 }
 
 void winScreen() {
   image(win, 0, 0);
+  gameStatus = false;
 }
 
 
@@ -119,8 +143,19 @@ void mousePressed() {
   if (screen == 0 && mouseX > 300 && mouseX < 600 && mouseY > 300 && mouseY < 400) {
     screen = 1;
   }
+  if (gameStatus == false && mouseX > 290 && mouseX < 590 && mouseY > 425 && mouseY < 475) {
+    resetGame();
+  }
 }
 
+void resetGame() {
+  screen = 1;
+  gameStatus = true;
+  guess = "";
+  displayVal = " ";
+  secretWord = new Word();
+  c1 = new Character1();
+}
 
 void crossLetters() {
   if (guess.contains(keyButtons[0].txt)) {
