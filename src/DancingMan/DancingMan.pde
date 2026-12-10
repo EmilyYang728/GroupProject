@@ -11,9 +11,9 @@ PImage win;
 
 void setup() {
   size(900, 500);
-  start = loadImage("startScreen.png");
-  lose = loadImage("loseScreen.png");
-  win = loadImage("winScreen.png");
+  start = loadImage("startScreen-2.png");
+  lose = loadImage("loseScreen-2.png");
+  win = loadImage("WinningScreen.png");
   displayVal = " ";
   bg = new Background();
   c1 = new Character1();
