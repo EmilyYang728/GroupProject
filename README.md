@@ -42,3 +42,7 @@ Anyone looking for an easy game to play.
 
 <img width="637" height="123" alt="Screenshot 2026-11-03 at 7 48 10 AM" src="https://github.com/user-attachments/assets/5de764b0-d2c9-417d-9536-6892a56481c5" />
 
+## Set Up
+
+Add word_bank.txt, startScreen.png, winScreen.png, and loseScreen.png by going to "sketch" and then "add file" in Processing before running the game.
+
