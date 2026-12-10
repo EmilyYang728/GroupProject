@@ -64,7 +64,7 @@ void draw() {
     secretWord.display();
     crossLetters();
 
-    if (secretWord.wrongGuesses.length() == 7) {
+    if (secretWord.wrongGuesses.length() >= 7) {
       screen = 2;
     } else if (secretWord.won()) {
       screen = 3;
