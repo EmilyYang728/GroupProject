@@ -64,8 +64,7 @@ class Word {
       }
     }
     textSize(20);
-    text("Total guesses: " + allGuesses.length(), 800, 50);
-    text("Wrong guesses: " + wrongGuesses.length(), 800, 80);
+    text("Wrong guesses: " + wrongGuesses.length(), 800, 50);
   }
 
 
