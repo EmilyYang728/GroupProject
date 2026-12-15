@@ -1,6 +1,8 @@
 
 # Group Programming Project: Dancing Man
 
+<img width="901" height="500" alt="Screenshot 2026-12-15 at 8 00 35 AM" src="https://github.com/user-attachments/assets/58dbcdcb-aafb-43ba-ae7d-c7322a6f012d" />
+
 
 ### Hangman spinoff:
 1. Randomly generate a word
